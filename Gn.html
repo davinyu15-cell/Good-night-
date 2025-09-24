@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Good Night, Baby</title>
+  <style>
+    :root{
+      --bg1:#0b1221;
+      --bg2:#101633;
+      --card:#0f2740cc;
+      --accent:#ff7aa2;
+      --soft:#ffd6ea;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", cursive;
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 5%),
+                  linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: white;
+      overflow:hidden;
+    }
+
+    /* starfield */
+    .stars, .stars:after {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      left: -50%;
+      top: -50%;
+      background-image: radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 4px 4px;
+      opacity: 0.12;
+      animation: drift 90s linear infinite;
+      pointer-events:none;
+    }
+    .stars:after{
+      transform: translateY(20vh) scale(0.6);
+      opacity:0.08;
+      animation-duration:130s;
+    }
+    @keyframes drift { to { transform: translateX(20%) translateY(10%); } }
+
+    /* moon */
+    .moon{
+      position:absolute;
+      right:6%;
+      top:6%;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff9c9, #fff1a8 20%, #ffe7a0 35%, #ffd98a 60%, transparent 61%),
+                  linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.1));
+      box-shadow: 0 0 30px rgba(255,230,150,0.08), inset -10px -6px 20px rgba(0,0,0,0.12);
+      filter: blur(0.2px);
+      transform-origin:center;
+      animation: floatMoon 6s ease-in-out infinite;
+      opacity:0.95;
+    }
+    @keyframes floatMoon { 0%{transform:translateY(0)}50%{transform:translateY(6px)}100%{transform:translateY(0)} }
+
+    /* main card */
+    .card{
+      position: absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      width: min(760px, 90%);
+      padding: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), 0 2px 6px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px) saturate(110%);
+      text-align: center;
+    }
+
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(34px, 6vw, 52px);
+      letter-spacing: 1px;
+      font-weight:700;
+      color: var(--soft);
+      text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      display:inline-block;
+      transform-origin:center;
+      animation: gentlePop 0.9s ease-out forwards;
+      opacity:0;
+    }
+    @keyframes gentlePop {
+      0% { transform: scale(0.92); opacity:0; filter:blur(3px); }
+      60% { transform: scale(1.03); opacity:1; filter:blur(0); }
+      100% { transform: scale(1); opacity:1; }
+    }
+
+    p.lead{
+      margin: 14px 0 22px;
+      font-size: clamp(16px, 2.1vw, 20px);
+      color: #e9d6e6;
+      opacity:0.95;
+    }
+
+    /* hearts */
+    .hearts {
+      position:absolute;
+      left:50%;
+      bottom:8%;
+      transform:translateX(-50%);
+      pointer-events:none;
+    }
+    .heart{
+      width:28px;
+      height:28px;
+      display:inline-block;
+      margin:0 6px;
+      transform-origin:center;
+      animation: floatHearts 3.5s ease-in-out infinite;
+      opacity:0.95;
+    }
+    .heart:nth-child(1){ animation-delay: 0s; }
+    .heart:nth-child(2){ animation-delay: .5s; width:36px; height:36px; }
+    .heart:nth-child(3){ animation-delay: 1s; transform:translateY(-4px); }
+    .heart svg { filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3)); }
+    @keyframes floatHearts {
+      0% { transform: translateY(0) scale(0.96); opacity:0.95; }
+      50%{ transform: translateY(-10px) scale(1.06); opacity:1; }
+      100% { transform: translateY(0) scale(0.96); opacity:0.95; }
+    }
+
+    /* message bubble */
+    .bubble {
+      display:inline-block;
+      margin-top: 10px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      font-size: 15px;
+      color:#ffeef7;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+
+    .tiny {
+      font-size:12px;
+      opacity:0.8;
+      margin-top:8px;
+      color:#dcd3e4;
+    }
+
+    /* small responsive tweak */
+    @media (max-width:420px){
+      .moon{ width:88px; height:88px; right:4%; top:4%; }
+      .card{ padding:22px; border-radius:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Good night, baby ✨</h1>
+    <p class="lead">May your dreams be soft, your sleep deep, and my arms be the first thing you imagine when you wake.</p>
+
+    <div class="bubble" id="typed">Sweet dreams, love. </</div>
+    <div class="tiny">— Sending you a thousand gentle stars</div>
+
+    <div style="height:18px"></div>
+    <div class="hearts" aria-hidden="true">
+      <span class="heart">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.1 21s-7.4-4.35-9.6-7.2C-0.3 9.7 4 4 7.7 6.1 9.5 7.2 11 9.2 12 10.5c1-1.3 2.5-3.3 4.3-4.4C20 4 24.3 9.7 21.5 13.
